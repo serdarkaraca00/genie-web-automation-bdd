@@ -1,12 +1,12 @@
 # Genie Web Automation (Java + Cucumber BDD)
 
-End-to-end web otomasyon projesi.  
-Selenium + Cucumber (BDD) + JUnit 5 + Maven ve **Page Object Model (POM)** kullanır.
+End-to-end web UI automation project.  
+The framework is built using Selenium, Cucumber (BDD), JUnit 5, Maven, and the **Page Object Model (POM)** design pattern.
 
-> **Kapsam**  
-> - Anasayfa açılış & temel UI kontrolleri  
-> - **Explore** sayfasına geçiş & içerik doğrulamaları  
-> - **Grok** asistan kartını doğrulama & detay sayfasını açma
+> **Scope:**  
+> - Homepage loading and key UI validations  
+> - Navigation to the **Explore** page and verification of its content  
+> - Validation of the **Grok** assistant card and opening its detail page
 
 ---
 
@@ -17,18 +17,24 @@ Selenium + Cucumber (BDD) + JUnit 5 + Maven ve **Page Object Model (POM)** kulla
 - Maven  
 - Page Object Model (POM)
 
+---
 
-## ✅ Senaryolar
-### 1) Home page smoke
-- Site açılır (`https://chatbotai.com/`)
-- “Home page element control”  
-  - **New Chat** butonu tıklanabilir mi? (id: `chat-sidebar-new-chat-button`)  
-  - **“What can I help with?”** başlığı görünüyor mu?
+## ✅ Test Scenarios
 
-### 2) Explore & Grok akışı
-- Explore butonuna tıkla (id: `chat-sidebar-nav-item-button-Explore`)
-- **Explore** sayfasında mıyız? (URL `/ai-chat` + başlık **“Explore Assistants”**)  
-- Explore element control  
-  - Intro metni: _“Discover smart assistants designed to simplify every part of your life.”_  
-  - **Grok** kartı görünüyor mu? (id: `assistant-card-link-grok`)
-- **Grok** kartına tıkla → **Grok** detay sayfası yüklendi mi? (URL `/ai-chat/grok` veya başlıkta “Grok”)
+### 1) Home Page Smoke Test
+- Open the website (`https://chatbotai.com/`)
+- Perform **Home Page Element Control**:
+  - Check if the **New Chat** button is clickable
+  - Verify that the title text **“What can I help with?”** is displayed
+
+---
+
+### 2) Explore & Grok Flow
+- Click on the **Explore** navigation button
+- Verify that the **Explore** page is loaded (URL starts with `/ai-chat` and the page header is **“Explore Assistants”**)  
+- Perform **Explore Page Element Control**:
+  - Validate the intro text: _“Discover smart assistants designed to simplify every part of your life.”_
+  - Verify that the **Grok** assistant card is visible
+- Click the **Grok** assistant card → confirm that the Grok details page is opened  
+  - Validate using URL (`/ai-chat/grok`) or page content containing **Grok** information
+
